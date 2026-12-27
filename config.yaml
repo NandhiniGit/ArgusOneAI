@@ -1,0 +1,41 @@
+llm:
+  model: "gpt-4.1-mini"
+  strong_model: "gpt-4.1-mini"      # used for conflict, risk, report and fact-check steps
+  temperature: 0.0
+  timeout_seconds: 60
+  max_retries: 2
+embeddings:
+  model: "text-embedding-3-small"
+rag:
+  company_dir: "data/company"       # may point to a locally synced SharePoint/Teams folder
+  index_dir: ".cache/faiss"
+  chunk_size: 800
+  chunk_overlap: 120
+  top_k: 4
+  min_score: 0.20                   # below this, the query is rewritten once
+  summarise_chunks: false           # T09 optional: add a model summary line to each chunk
+research:
+  max_rounds: 2                     # extra research rounds (T15)
+  max_news: 5
+  max_pages: 3
+  page_chars: 4000
+  recursion_limit: 12               # T15 step limit per round
+  summarise_over_chars: 2000        # T05 shortens longer pages
+  official_suffixes: [".gov", ".gov.cn", ".gov.sg", ".gov.uk", ".europa.eu", ".go.jp"]
+risk:
+  approval_min_score: 4.0           # human approval required at or above this score
+security:
+  max_question_chars: 1000
+show:
+  sample_fallback: true             # a failed step uses its sample answer and is labelled.
+                                    # Set false in production: failed steps then return nothing.
+mcp:
+  timeout_seconds: 60
+  servers:
+    search:  {command: "uvx", args: ["duckduckgo-mcp-server"]}
+    fetch:   {command: "uvx", args: ["mcp-server-fetch"]}
+    finance: {command: "uvx", args: ["yfmcp"]}
+    time:    {command: "uvx", args: ["mcp-server-time"]}
+logging:
+  level: "INFO"
+  file: "logs/argus.log"

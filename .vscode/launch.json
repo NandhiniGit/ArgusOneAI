@@ -1,0 +1,8 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {"name": "ArgusOneAI: offline demo", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/run.py", "args": ["--offline"], "cwd": "${workspaceFolder}", "console": "integratedTerminal"},
+    {"name": "ArgusOneAI: live CLI", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/run.py", "cwd": "${workspaceFolder}", "console": "integratedTerminal"},
+    {"name": "ArgusOneAI: web UI", "type": "debugpy", "request": "launch", "module": "streamlit", "args": ["run", "app.py"], "cwd": "${workspaceFolder}", "console": "integratedTerminal"}
+  ]
+}
